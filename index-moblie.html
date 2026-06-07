@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Dolphin Guard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-light: #67e8f9;
+            --secondary: #14b8a6;
+            --success: #22d3ee;
+            --danger: #dc2626;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+            --bg-color: #ebf8ff;
+            --card-shadow: 0 10px 20px rgba(6, 182, 212, 0.12);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: radial-gradient(circle at top, #e7f9ff, #cfeeff 38%, #b9e2ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f766e, #0284c7);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: radial-gradient(circle at 50% 0, rgba(255,255,255,0.3), transparent 35%);
+            pointer-events: none;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo i {
+            font-size: 24px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+
+        .footer-icon {
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 8px;
+        }
+        
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        /* Cập nhật: Hiển thị chữ Dolphin Guard dù màn hình to hay nhỏ */
+        .logo h1 {
+            display: block !important;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 18px !important;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .logo h1 {
+                font-size: 16px !important;
+            }
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 14px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+        
+        .icon-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin: 20px 0;
+            padding-bottom: 100px;
+        }
+        
+        /* Content Area */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .welcome-banner.hidden {
+            display: none;
+        }
+        
+        .welcome-banner h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .welcome-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        
+        .close-banner {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+        
+        .close-banner:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Emergency Section */
+        .emergency-section {
+            margin-bottom: 20px;
+        }
+        
+        .emergency-card {
+            background: linear-gradient(135deg, var(--danger), #ef4444);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .emergency-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .emergency-card i {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        
+        .emergency-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .emergency-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Admin Section - Đã di chuyển xuống dưới cùng */
+        .admin-section {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .admin-card {
+            background: linear-gradient(135deg, var(--success), #60a5fa);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .admin-card i {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        
+        .admin-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .admin-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .quick-actions-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quick-actions-title i {
+            color: var(--primary);
+        }
+        
+        .quick-actions-container {
+            background: linear-gradient(180deg, #eef9ff, #d7f2ff);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 14px 30px -14px rgba(6,182,212,0.18);
+            border: 2px solid rgba(6, 182, 212, 0.24);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .action-card {
+            background: radial-gradient(circle at top left, rgba(99, 179, 255, 0.15), transparent 40%), linear-gradient(145deg, #ffffff, #eef8ff);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border: 2px solid rgba(6, 182, 212, 0.18);
+            flex: 1; /* Cả 2 khối chia đều không gian */
+            aspect-ratio: 1 / 1; /* Tạo tỷ lệ hình vuông */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            /* Đã bỏ hiệu ứng hover */
+        }
+
+        .action-card::after {
+            content: '';
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(6, 182, 212, 0.24);
+            opacity: 0.7;
+        }
+        
+        .action-card i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .dolphin-icon {
+            font-size: 36px;
+            display: inline-block;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        /* Cập nhật: Quick actions với 2 khối hình vuông */
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        /* Đảm bảo nội dung trong khối hình vuông hiển thị tốt */
+        .action-card-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+        
+        /* Đã bỏ hiệu ứng hover cho action-card */
+        
+        .action-card i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        
+        .action-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .action-card p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 14px 0;
+            margin-top: 0;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            z-index: 99;
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.15);
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        /* Loading indicator for redirect */
+        .redirect-message {
+            text-align: center;
+            padding: 50px;
+            color: var(--gray);
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--gray-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .quick-actions {
+                flex-wrap: nowrap;
+            }
+            
+            .action-card {
+                width: 50%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .action-card p {
+                font-size: 12px;
+            }
+            
+            .welcome-banner h2 {
+                font-size: 22px;
+                padding-right: 30px;
+            }
+            
+            .welcome-banner p {
+                font-size: 14px;
+            }
+            
+            .quick-actions-container {
+                padding: 15px;
+            }
+            
+            .quick-actions-title {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .container {
+                padding: 0 12px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .action-card {
+                padding: 15px;
+                min-width: 140px;
+            }
+            
+            .action-card i {
+                font-size: 35px;
+            }
+            
+            .action-card h3 {
+                font-size: 16px;
+            }
+            
+            .action-card p {
+                font-size: 11px;
+            }
+            
+            .welcome-banner {
+                padding: 15px;
+            }
+            
+            .welcome-banner h2 {
+                font-size: 20px;
+            }
+            
+            .welcome-banner p {
+                font-size: 13px;
+            }
+            
+            .quick-actions-container {
+                padding: 15px;
+            }
+            
+            .quick-actions-title {
+                font-size: 17px;
+                margin-bottom: 12px;
+            }
+            
+            .emergency-card, .admin-card {
+                padding: 15px;
+            }
+            
+            .emergency-card h3, .admin-card h3 {
+                font-size: 18px;
+            }
+            
+            .emergency-card p, .admin-card p {
+                font-size: 13px;
+            }
+            
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 13px;
+            }
+            
+            .icon-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .action-card p {
+                display: none;
+            }
+            
+            .action-card {
+                padding: 12px;
+                min-width: 120px;
+            }
+            
+            .action-card h3 {
+                font-size: 15px;
+            }
+            
+            .action-card i {
+                font-size: 30px;
+                margin-bottom: 8px;
+            }
+            
+            .quick-actions {
+                gap: 10px;
+            }
+            
+            .welcome-banner h2 {
+                font-size: 18px;
+            }
+            
+            .footer-links {
+                justify-content: center;
+                gap: 12px;
+            }
+            
+            .footer-links a {
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .action-card {
+                padding: 10px;
+                min-width: 110px;
+            }
+            
+            .action-card h3 {
+                font-size: 14px;
+            }
+            
+            .action-card i {
+                font-size: 28px;
+            }
+            
+            .quick-actions-container {
+                padding: 12px;
+            }
+            
+            .quick-actions-title {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+        }
+        
+        /* Fallback cho trình duyệt không hỗ trợ aspect-ratio */
+        @supports not (aspect-ratio: 1 / 1) {
+            .action-card::before {
+                content: '';
+                display: block;
+                padding-top: 100%; /* Tạo chiều cao bằng chiều rộng */
+            }
+            
+            .action-card-inner {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                padding: 20px;
+            }
+            
+            .action-card {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ứng dụng chính -->
+    <div id="app">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🐬</span>
+                        <h1>Dolphin Guard</h1>
+                    </a>
+                    <div class="user-info">
+                        <div class="header-actions">
+                            <div class="user-avatar" id="userAvatar">HS</div>
+                            <button class="icon-btn" id="logoutBtn" title="Đăng xuất">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="main-content">
+                <div class="content-area">
+                    <!-- Trang chủ -->
+                    <div class="section active" id="homeSection">
+                        <h2 class="section-title">
+                            <i class="fas fa-home"></i> Trang chủ
+                        </h2>
+                        
+                        <div class="welcome-banner" id="welcomeBanner">
+                            <button class="close-banner" id="closeBanner" title="Đóng banner">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2>Chào mừng đến với Dolphin Guard</h2>
+                            <p>Hệ thống báo cáo vi phạm và tệ nạn học đường an toàn, bảo mật</p>
+                        </div>
+                        
+                        <div class="emergency-section">
+                            <div class="emergency-card" id="emergencyCard">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h3>Báo cáo khẩn cấp</h3>
+                                <p>Báo cáo ngay lập tức khi có tình huống nguy hiểm</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-actions-container">
+                            <div class="quick-actions-title">
+                                <span class="dolphin-icon">🐬</span>
+                                Hành động nhanh
+                            </div>
+                            <div class="quick-actions">
+                                <div class="action-card" id="reportCard">
+                                    <div class="action-card-inner">
+                                        <i class="fas fa-file-alt"></i>
+                                        <h3>Gửi báo cáo</h3>
+                                        <p>Báo cáo chi tiết về sự việc vi phạm</p>
+                                    </div>
+                                </div>
+                                <div class="action-card" id="chatCard">
+                                    <div class="action-card-inner">
+                                        <i class="fas fa-comments"></i>
+                                        <h3>Trò chuyện</h3>
+                                        <p>Trao đổi với cộng tác viên về sự việc</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Đã di chuyển khối admin xuống dưới cùng -->
+                        <div class="admin-section" id="adminSection">
+                            <div class="admin-card" id="adminCard">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <h3>Vấn đề đang xảy ra</h3>
+                                <p>Theo dõi và quản lý các vấn đề</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <span class="footer-icon">🐬</span>
+                        <span>Dolphin Guard</span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Về chúng tôi</a>
+                        <a href="#">Chính sách bảo mật</a>
+                        <a href="#">Liên hệ</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // PHÁT HIỆN THIẾT BỊ VÀ CHUYỂN HƯỚNG
+        (function() {
+            // Hàm kiểm tra xem có phải thiết bị di động không
+            function isMobileDevice() {
+                // Kiểm tra user agent
+                const ua = navigator.userAgent || navigator.vendor || window.opera;
+                
+                // Danh sách các từ khóa thiết bị di động
+                const mobileKeywords = [
+                    'Android', 'webOS', 'iPhone', 'iPad', 'iPod', 
+                    'BlackBerry', 'Windows Phone', 'Opera Mini', 'IEMobile', 
+                    'Mobile', 'Tablet', 'Silk'
+                ];
+                
+                // Kiểm tra user agent
+                const isMobileUA = mobileKeywords.some(keyword => 
+                    ua.indexOf(keyword) > -1
+                );
+                
+                // Kiểm tra kích thước màn hình (chiều rộng <= 1024px thường là tablet/mobile)
+                const isSmallScreen = window.innerWidth <= 1024;
+                
+                // Kiểm tra touch support (thiết bị di động thường hỗ trợ touch)
+                const hasTouchSupport = 'ontouchstart' in window || 
+                                        navigator.maxTouchPoints > 0 || 
+                                        navigator.msMaxTouchPoints > 0;
+                
+                // Kiểm tra hệ điều hành
+                const platform = navigator.platform;
+                const isMobilePlatform = /iPhone|iPad|iPod|Android|BlackBerry|Windows Phone/i.test(platform);
+                
+                // Kết hợp các yếu tố để đưa ra kết luận
+                // Ưu tiên user agent và platform
+                if (isMobileUA || isMobilePlatform) {
+                    return true;
+                }
+                
+                // Nếu không phải mobile qua UA, kiểm tra thêm screen size và touch
+                // Tablet thường có screen lớn nhưng vẫn là mobile
+                if (isSmallScreen && hasTouchSupport) {
+                    return true;
+                }
+                
+                return false;
+            }
+            
+            // Hàm kiểm tra hệ điều hành desktop
+            function isDesktopOS() {
+                const platform = navigator.platform;
+                const desktopPlatforms = ['Win32', 'Win64', 'MacIntel', 'MacPPC', 'Linux x86_64', 'Linux i686'];
+                
+                return desktopPlatforms.some(p => platform.indexOf(p) > -1);
+            }
+            
+            // Lấy đường dẫn cơ sở (base URL)
+            function getBaseUrl() {
+                const currentUrl = window.location.href;
+                
+                // Nếu đang chạy từ file:// (mở trực tiếp file HTML)
+                if (currentUrl.startsWith('file://')) {
+                    // Trả về đường dẫn tương đối
+                    return '';
+                }
+                
+                // Nếu đang chạy từ server (http:// hoặc https://)
+                // Lấy phần đường dẫn cho đến thư mục chứa file hiện tại
+                const pathParts = currentUrl.split('/');
+                pathParts.pop(); // Xóa tên file hiện tại
+                return pathParts.join('/') + '/';
+            }
+            
+            // Thực hiện chuyển hướng nếu là PC
+            if (!isMobileDevice() && isDesktopOS()) {
+                console.log('Phát hiện thiết bị PC, chuyển hướng sang index-pc.html');
+                
+                // Kiểm tra xem đã có flag không redirect vô hạn chưa
+                if (!sessionStorage.getItem('redirected_from_mobile')) {
+                    // Lưu flag để tránh redirect loop
+                    sessionStorage.setItem('redirected_from_mobile', 'true');
+                    
+                    // Lấy base URL
+                    const baseUrl = getBaseUrl();
+                    
+                    // Xác định URL đích
+                    let targetUrl;
+                    
+                    if (baseUrl) {
+                        // Nếu có base URL (đang chạy trên server)
+                        targetUrl = baseUrl + 'index-pc.html';
+                    } else {
+                        // Nếu không có base URL (đang chạy file://)
+                        targetUrl = 'index-pc.html';
+                    }
+                    
+                    console.log('Chuyển hướng đến:', targetUrl);
+                    
+                    // Thực hiện chuyển hướng
+                    window.location.href = targetUrl;
+                }
+            } else {
+                console.log('Phát hiện thiết bị di động, giữ nguyên trang hiện tại');
+            }
+        })();
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCq67Pm6oXQqC4hzShZyMW3XXuFdzuYeog",
+            authDomain: "blhd-ce0b8.firebaseapp.com",
+            projectId: "blhd-ce0b8",
+            storageBucket: "blhd-ce0b8.firebasestorage.app",
+            messagingSenderId: "1062247219518",
+            appId: "1:1062247219518:web:23e17dd2dd8698d46bac6f",
+            measurementId: "G-K7JLBH42RN"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        let currentUser = null;
+
+        // Check authentication
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('userAvatar').textContent = (user.displayName || user.email).charAt(0).toUpperCase();
+                
+                // Check if user is admin
+                checkAdminStatus(user);
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Check if user is admin
+        function checkAdminStatus(user) {
+            if (user.email && user.email.endsWith('@admin.com')) {
+                document.getElementById('adminSection').style.display = 'block';
+            } else {
+                db.collection('users').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            const userData = doc.data();
+                            if (userData.role === 'admin') {
+                                document.getElementById('adminSection').style.display = 'block';
+                            } else {
+                                document.getElementById('adminSection').style.display = 'none';
+                            }
+                        } else {
+                            document.getElementById('adminSection').style.display = 'none';
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Error checking admin status:', error);
+                        document.getElementById('adminSection').style.display = 'none';
+                    });
+            }
+        }
+
+        // Navigation handlers
+        document.getElementById('emergencyCard').addEventListener('click', function() {
+            window.location.href = 'emergency.html';
+        });
+
+        document.getElementById('reportCard').addEventListener('click', function() {
+            window.location.href = 'report.html';
+        });
+
+        document.getElementById('chatCard').addEventListener('click', function() {
+            window.location.href = 'chatbox.html';
+        });
+
+        const adminCard = document.getElementById('adminCard');
+        if (adminCard) {
+            adminCard.addEventListener('click', function() {
+                window.location.href = 'admin-map.html';
+            });
+        }
+
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            auth.signOut().then(() => {
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+            });
+        });
+
+        // Request location permission on page load
+        window.addEventListener('load', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        console.log('Location access granted');
+                    },
+                    function(error) {
+                        // Không hiển thị alert để tránh làm phiền user
+                        console.log('Location access denied:', error);
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 60000
+                    }
+                );
+            }
+        });
+
+        // Xử lý đóng banner chào mừng
+        const closeBannerBtn = document.getElementById('closeBanner');
+        const welcomeBanner = document.getElementById('welcomeBanner');
+        
+        if (closeBannerBtn && welcomeBanner) {
+            closeBannerBtn.addEventListener('click', function() {
+                welcomeBanner.classList.add('hidden');
+                
+                // Lưu trạng thái ẩn banner vào localStorage
+                localStorage.setItem('welcomeBannerHidden', 'true');
+            });
+            
+            // Kiểm tra nếu banner đã được ẩn trước đó
+            if (localStorage.getItem('welcomeBannerHidden') === 'true') {
+                welcomeBanner.classList.add('hidden');
+            }
+        }
+
+        // Thêm class để tránh FOUC (Flash of Unstyled Content)
+        document.body.style.visibility = 'visible';
+    </script>
+</body>
+</html>
+
+
